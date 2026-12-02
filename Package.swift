@@ -24,7 +24,7 @@ let package = Package(
     .package(url: "https://github.com/pointfreeco/swift-dependencies.git", from: "1.0.0"),
     .package(url: "https://github.com/pointfreeco/swift-url-routing.git", from: "0.7.0"),
 
-    .package(url: "https://github.com/SwiftTUI/swift-tui.git", exact: "0.18.1"),
+    .package(url: "https://github.com/SwiftTUI/swift-tui.git", exact: "0.26.0"),
 
     .package(url: "https://github.com/swiftlang/swift-markdown.git", from: "0.8.0"),
   ],
