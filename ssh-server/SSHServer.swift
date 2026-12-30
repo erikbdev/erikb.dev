@@ -1,6 +1,11 @@
 import ArgumentParser
 import Crypto
 import Foundation
+#if canImport(Glibc)
+  import Glibc
+#elseif canImport(Darwin)
+  import Darwin
+#endif
 import Logging
 import NIO
 import NIOCore
@@ -52,12 +57,26 @@ struct SSHServer: AsyncParsableCommand {
       )
     #endif
 
-    let serverChannel = try await ServerBootstrap(group: .singletonMultiThreadedEventLoopGroup)
+    var bootstrap = ServerBootstrap(group: .singletonMultiThreadedEventLoopGroup)
       .serverChannelOption(.backlog, value: 256)
       .serverChannelOption(.socketOption(.so_reuseaddr), value: 1)
       .childChannelOption(.allowRemoteHalfClosure, value: true)
       .childChannelOption(.socketOption(.so_reuseaddr), value: 1)
+      .childChannelOption(.socketOption(.so_keepalive), value: 1)
       .childChannelOption(.tcpOption(.tcp_nodelay), value: 1)
+    #if os(Linux)
+      bootstrap = bootstrap
+        .childChannelOption(.tcpOption(NIOBSDSocket.Option(rawValue: TCP_KEEPIDLE)), value: 60)
+        .childChannelOption(.tcpOption(NIOBSDSocket.Option(rawValue: TCP_KEEPINTVL)), value: 10)
+        .childChannelOption(.tcpOption(NIOBSDSocket.Option(rawValue: TCP_KEEPCNT)), value: 3)
+    #elseif canImport(Darwin)
+      bootstrap = bootstrap
+        .childChannelOption(.tcpOption(NIOBSDSocket.Option(rawValue: TCP_KEEPALIVE)), value: 60)
+        .childChannelOption(.tcpOption(NIOBSDSocket.Option(rawValue: TCP_KEEPINTVL)), value: 10)
+        .childChannelOption(.tcpOption(NIOBSDSocket.Option(rawValue: TCP_KEEPCNT)), value: 3)
+    #endif
+
+    let serverChannel = try await bootstrap
       .bind(host: hostname, port: port) { channel in
         channel.configureSSHPipeline(
           role: .server(

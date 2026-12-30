@@ -44,7 +44,7 @@ struct DevLogsView: View {
 
 private struct PostRowView: View {
   let post: Post
-  let onSelect: @MainActor () -> Void
+  let onSelect: () -> Void
 
   var body: some View {
     Button(action: onSelect) {
@@ -71,7 +71,7 @@ private struct PostRowView: View {
 
 struct PostDetailView: View {
   let post: Post
-  let dismiss: @MainActor () -> Void
+  let dismiss: () -> Void
 
   var body: some View {
     ScrollView(.vertical) {
