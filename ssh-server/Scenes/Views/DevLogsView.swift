@@ -1,5 +1,5 @@
 import Shared
-import SwiftTUI
+import SwiftTUIViews
 
 struct DevLogsView: View {
   @State private var selectedPost: Post? = nil

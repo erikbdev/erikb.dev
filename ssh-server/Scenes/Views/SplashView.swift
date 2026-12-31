@@ -1,5 +1,5 @@
 import Foundation
-import SwiftTUI
+import SwiftTUIViews
 
 // splash: 80 particles drift scattered → converge to form
 // the "C" arc → glow → explode outward. Total duration: 5 s.

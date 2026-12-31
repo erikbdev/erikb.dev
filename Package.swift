@@ -5,7 +5,7 @@ import PackageDescription
 let package = Package(
   name: "portfolio",
   platforms: [
-    .macOS(.v14)
+    .macOS(.v15)
   ],
   products: [
     .executable(name: "SiteServer", targets: ["SiteServer"]),
@@ -24,7 +24,7 @@ let package = Package(
     .package(url: "https://github.com/pointfreeco/swift-dependencies.git", from: "1.0.0"),
     .package(url: "https://github.com/pointfreeco/swift-url-routing.git", from: "0.7.0"),
 
-    .package(url: "https://github.com/SwiftTUI/swift-tui.git", exact: "0.26.0"),
+    .package(url: "https://github.com/erikbdev/swift-tui-core.git", branch: "session-isolation"),
 
     .package(url: "https://github.com/swiftlang/swift-markdown.git", from: "0.8.0"),
   ],
@@ -66,8 +66,8 @@ let package = Package(
         .product(name: "NIOConcurrencyHelpers", package: "swift-nio"),
         .product(name: "NIOSSH", package: "swift-nio-ssh"),
         .product(name: "Logging", package: "swift-log"),
-        .product(name: "SwiftTUI", package: "swift-tui"),
-        .product(name: "SwiftTUIRuntime", package: "swift-tui"),
+        .product(name: "SwiftTUIViews", package: "swift-tui-core"),
+        .product(name: "SwiftTUIRuntime", package: "swift-tui-core"),
         "Shared",
       ],
       path: "ssh-server"

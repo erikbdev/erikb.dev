@@ -1,5 +1,5 @@
 import Foundation
-import SwiftTUI
+import SwiftTUIViews
 
 // 3D ASCII spinning donut driven by TimelineView.
 // Torus parameterised by tube angle θ and revolution angle φ.

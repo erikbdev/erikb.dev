@@ -1,4 +1,4 @@
-import SwiftTUI
+import SwiftTUIViews
 
 struct HomeView: View {
   @Environment(\.terminalSize) private var terminalSize

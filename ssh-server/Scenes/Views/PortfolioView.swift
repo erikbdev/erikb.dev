@@ -1,5 +1,5 @@
 import Logging
-import SwiftTUI
+import SwiftTUIViews
 
 struct PortfolioView: View {
   enum CommandTip {
@@ -71,7 +71,7 @@ struct PortfolioView: View {
           EmptyView()
         }
       }
-      .border(commandInputFocused ? .yellow : .gray, set: .rounded, placement: .outset)
+      .border(commandInputFocused ? .yellow : .gray, style: .rounded, placement: .outset)
 
       VStack(spacing: 0) {
         Text(

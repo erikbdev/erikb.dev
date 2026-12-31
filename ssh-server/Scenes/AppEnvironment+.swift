@@ -1,5 +1,5 @@
 import Logging
-import SwiftTUI
+import SwiftTUIViews
 
 private struct ExitAppEnvironmentKey: EnvironmentKey {
   static let defaultValue: (@Sendable () -> Void) = {}
