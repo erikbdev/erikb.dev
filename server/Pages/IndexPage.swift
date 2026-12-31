@@ -195,6 +195,8 @@ private struct DevLogsSection: HTML {
 
   var body: some HTML {
     BlockSection(flush: true) {
+      SyntaxHighlighting()
+
       /* html */
       """
       <header class="dev-logs-header">
